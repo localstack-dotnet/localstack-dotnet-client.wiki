@@ -77,7 +77,7 @@ To configure LocalStack.NET, you can use entries in the appsettings.json files. 
 }
 ```
 
-The `RegionName` is important as LocalStack creates resources based on the specified region. For more advanced configurations and understanding how LocalStack.NET operates with LocalStack, refer to the upcoming detailed documentation.
+The `RegionName` is important as LocalStack creates resources based on the specified region. For more advanced configurations and understanding how LocalStack.NET operates with LocalStack, refer to [the configuration documentation](https://github.com/localstack-dotnet/localstack-dotnet-client/wiki/Setup#configuration) for more information
 
 ### Integrating with Dependency Injection
 
@@ -109,3 +109,5 @@ services.AddAwsService<IAmazonMediaStoreData>(useServiceUrl: true);
 services.AddAwsService<IAmazonIoTJobsDataPlane>(useServiceUrl: true);
 
 ```
+
+Refer to [the setup documentation](https://github.com/localstack-dotnet/localstack-dotnet-client/wiki/Setup#setup-methods) for more information
