@@ -41,3 +41,71 @@ Or use `dotnet cli`
 ```
 dotnet add package LocalStack.Client
 ```
+
+## Usage
+
+`LocalStack.NET` is a library that provides a wrapper around the [aws-sdk-net](https://github.com/aws/aws-sdk-net). This means you can use it in a similar way to the `AWS SDK for .NET` and to [AWSSDK.Extensions.NETCore.Setup](https://docs.aws.amazon.com/sdk-for-net/latest/developer-guide/net-dg-config-netcore.html) with a few differences. For more on how to use the AWS SDK for .NET, see [Getting Started with the AWS SDK for .NET](https://docs.aws.amazon.com/sdk-for-net/v3/developer-guide/net-dg-setup.html).
+
+### Configuration
+
+To configure LocalStack.NET, you can use entries in the appsettings.json files. Here's a basic example for different environments:
+
+`appsettings.Development.json`
+
+```json
+"LocalStack": {
+    "UseLocalStack": true,
+    "Session": {
+        "RegionName": "eu-central-1"
+    },
+    "Config": {
+        "LocalStackHost": "localhost.localstack.cloud", // or "localhost",
+        "EdgePort": 4566
+    }
+}
+```
+
+`appsettings.Production.json`
+
+```json
+"LocalStack": {
+    "UseLocalStack": false
+},
+"AWS": {
+    "Profile": "<your aws profile>",
+    "Region": "eu-central-1"
+}
+```
+
+The `RegionName` is important as LocalStack creates resources based on the specified region. For more advanced configurations and understanding how LocalStack.NET operates with LocalStack, refer to the upcoming detailed documentation.
+
+### Integrating with Dependency Injection
+
+Here's a basic example of how to integrate `LocalStack.NET` with the .NET dependency injection:
+
+```csharp
+public void ConfigureServices(IServiceCollection services)
+{
+    // Add framework services.
+    services.AddMvc();
+
+    services.AddLocalStack(Configuration)
+    services.AddDefaultAWSOptions(Configuration.GetAWSOptions());
+    services.AddAwsService<IAmazonS3>();
+    services.AddAwsService<IAmazonDynamoDB>();
+}
+```
+
+The `AddLocalStack` method integrates LocalStack.NET into your application, and the `AddAwsService` method allows you to specify which AWS services you want to use with LocalStack.
+
+<e><b>(Alternatively, `AddAWSServiceLocalStack` method can be used to prevent mix-up with `AddAWSService`.)</b><e>
+
+`AddLocalStack` extension method is responsible for both configurations and adding of `LocalStack.Client` dependencies to service collection.
+
+For services where the `RegionEndpoint` is not applicable, such as AWS MediaStore or IoT, you can use the `useServiceUrl` parameter:
+
+```csharp
+services.AddAwsService<IAmazonMediaStoreData>(useServiceUrl: true);
+services.AddAwsService<IAmazonIoTJobsDataPlane>(useServiceUrl: true);
+
+```
