@@ -1,7 +1,7 @@
 Welcome to the setup guide for LocalStack.NET. This page is dedicated to helping you understand setting up the library correctly and ensuring that you can make the most out of its features. Before diving into the setup, ensure you've installed the necessary packages. If you haven't, please refer to our [Installation section](https://github.com/localstack-dotnet/localstack-dotnet-client/wiki/Getting-Started#installation).
 
 ## Why Two Different Libraries?
-You might have noticed that there are two primary libraries associated with LocalStack.NET: `LocalStack.Client` and `LocalStack.Client.Extensions`. But why two?
+You might have noticed that there are two primary libraries associated with LocalStack.NET: `LocalStack.Client` and `LocalStack.Client.Extensions`. But why two? The distinction is made to cater to different project requirements and .NET environments.
 
 **LocalStack.Client**: This is the base library, suitable for specific scenarios like using the legacy .NET Framework, employing a different DI framework like Autofac, or using the library standalone without DI.
 
@@ -74,7 +74,7 @@ You might need different configurations for different environments. Here's an ex
 
 ### ⚠️ Legacy Configuration Warning
 
-When the library was first written, LocalStack was in the versions that are now referred to as "legacy" (v0.10...). As a result, many of the values in `appsettings.json` have become less relevant. These will be changed and simplified in the upcoming version. See [issues/32](https://github.com/localstack-dotnet/localstack-dotnet-client/issues/32)
+**Attention:** When the library was first written, LocalStack was in the versions that are now referred to as "legacy" (v0.10...). As a result, many of the values in `appsettings.json` have become less relevant. These will be changed and simplified in the upcoming version. See [issues/32](https://github.com/localstack-dotnet/localstack-dotnet-client/issues/32)
 
 - **UseSsl** has been deprecated. (Starting from version 0.11.3, each service endpoint began supporting multiplexing HTTP/HTTPS traffic over the same port).
   
@@ -104,7 +104,7 @@ public void ConfigureServices(IServiceCollection services)
 
 The key difference is the use of `AddAwsService` instead of `AddAWSService` from `AWSSDK.Extensions.NETCore.Setup`. The `AddLocalStack` method integrates LocalStack.NET into your application, and the `AddAwsService` method specifies which AWS services you want to use with LocalStack.
 
-<e><b>(Alternatively, `AddAWSServiceLocalStack` method can be used to prevent mix-up with `AddAWSService`.)</b><e>
+<e><b>(Alternatively, `AddAWSServiceLocalStack` method can be used to prevent mix-up with `AddAWSService`.)</b></e>
 
 #### About AddAwsService
 
