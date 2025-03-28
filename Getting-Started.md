@@ -10,7 +10,7 @@ For detailed installation and setup instructions, please refer to the [official 
 
 [`LocalStack.Client.Extensions`](https://www.nuget.org/packages/LocalStack.Client.Extensions) is the **recommended** package for most modern .NET environments. It integrates with .NET [configuration](https://learn.microsoft.com/en-us/dotnet/core/extensions/configuration) and [dependency injection](https://learn.microsoft.com/en-us/dotnet/core/extensions/dependency-injection) frameworks and provides a wrapper around [`AWSSDK.Extensions.NETCore.Setup`](https://docs.aws.amazon.com/sdk-for-net/v3/developer-guide/net-dg-config-netcore.html). This allows you to use both LocalStack and AWS side-by-side seamlessly.
 
-This approach is especially recommended for projects using .NET Core, .NET 6, or .NET 7 etc., given the popularity and best practices associated with `AWSSDK.Extensions.NETCore.Setup`.
+This approach is especially recommended for projects using .NET Core, .NET 8, or .NET 9 etc., given the popularity and best practices associated with `AWSSDK.Extensions.NETCore.Setup`.
 
 To install, use `nuget`:
 
